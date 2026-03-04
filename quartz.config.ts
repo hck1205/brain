@@ -6,18 +6,20 @@ import * as Plugin from "./quartz/plugins"
  *
  * See https://quartz.jzhao.xyz/configuration for more information.
  */
+const isDev = process.env.NODE_ENV !== "production"
+
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Quartz 4",
-    pageTitleSuffix: "",
+    pageTitle: "Matt's Brain",
+    pageTitleSuffix: "x Matt's Brain",
     enableSPA: true,
     enablePopovers: true,
     analytics: {
       provider: "plausible",
     },
     locale: "en-US",
-    baseUrl: "quartz.jzhao.xyz",
-    ignorePatterns: ["private", "templates", ".obsidian"],
+    baseUrl: isDev ? "localhost:8080" : "hck1205.github.io/brain",
+    ignorePatterns: ["private", "templates", ".obsidian", ".git"],
     defaultDateType: "modified",
     theme: {
       fontOrigin: "googleFonts",
